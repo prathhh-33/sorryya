@@ -1,0 +1,444 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operation: Make You Smile 🫶</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        min-height: 100vh;
+        font-family: "Poppins", Arial, sans-serif;
+        background:
+            radial-gradient(circle at top left, #34204f, transparent 35%),
+            radial-gradient(circle at bottom right, #162d4d, transparent 35%),
+            #0b0b12;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .stars {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: .6;
+        background-image:
+            radial-gradient(white 1px, transparent 1px),
+            radial-gradient(white 1px, transparent 1px);
+        background-size: 70px 70px, 110px 110px;
+        background-position: 10px 20px, 50px 60px;
+    }
+
+    .container {
+        width: min(92%, 500px);
+        position: relative;
+        z-index: 2;
+    }
+
+    .card {
+        background: rgba(255,255,255,.08);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255,255,255,.15);
+        border-radius: 30px;
+        padding: 35px 28px;
+        text-align: center;
+        box-shadow: 0 25px 80px rgba(0,0,0,.45);
+        animation: appear .8s ease;
+    }
+
+    @keyframes appear {
+        from {
+            opacity: 0;
+            transform: translateY(30px) scale(.96);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    .emoji {
+        font-size: 65px;
+        animation: float 2.5s ease-in-out infinite;
+        margin-bottom: 15px;
+    }
+
+    @keyframes float {
+        50% {
+            transform: translateY(-10px) rotate(3deg);
+        }
+    }
+
+    .warning {
+        color: #ff8fab;
+        font-size: 13px;
+        letter-spacing: 2px;
+        font-weight: bold;
+        margin-bottom: 12px;
+    }
+
+    h1 {
+        font-size: clamp(27px, 7vw, 42px);
+        line-height: 1.1;
+        margin-bottom: 15px;
+    }
+
+    .subtitle {
+        color: #cfcbd8;
+        line-height: 1.7;
+        font-size: 15px;
+        margin-bottom: 25px;
+    }
+
+    .meter-box {
+        margin: 25px 0;
+    }
+
+    .meter-title {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: #bbb;
+        margin-bottom: 8px;
+    }
+
+    .meter {
+        width: 100%;
+        height: 12px;
+        background: rgba(255,255,255,.1);
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .meter-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #ff6b9d, #ffb6c9);
+        border-radius: 20px;
+        transition: width 1s ease;
+    }
+
+    .buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    button {
+        border: none;
+        padding: 15px 20px;
+        border-radius: 16px;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: .25s ease;
+    }
+
+    .sorry-btn {
+        background: #ff6b9d;
+        color: white;
+        box-shadow: 0 10px 25px rgba(255,107,157,.25);
+    }
+
+    .sorry-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 30px rgba(255,107,157,.4);
+    }
+
+    .angry-btn {
+        background: rgba(255,255,255,.09);
+        color: #eee;
+        border: 1px solid rgba(255,255,255,.12);
+    }
+
+    .angry-btn:hover {
+        transform: translateY(-3px);
+        background: rgba(255,255,255,.14);
+    }
+
+    .message {
+        min-height: 80px;
+        margin-top: 20px;
+        padding: 18px;
+        border-radius: 18px;
+        background: rgba(0,0,0,.18);
+        color: #eee;
+        line-height: 1.6;
+        font-size: 14px;
+        display: none;
+        animation: appear .5s ease;
+    }
+
+    .signature {
+        margin-top: 25px;
+        color: #999;
+        font-size: 12px;
+    }
+
+    .heart {
+        position: fixed;
+        font-size: 25px;
+        pointer-events: none;
+        animation: heartFly 2.5s ease-out forwards;
+        z-index: 10;
+    }
+
+    @keyframes heartFly {
+        0% {
+            opacity: 1;
+            transform: translateY(0) scale(.5) rotate(0);
+        }
+        100% {
+            opacity: 0;
+            transform: translateY(-250px) scale(1.5) rotate(25deg);
+        }
+    }
+
+    .shake {
+        animation: shake .4s ease;
+    }
+
+    @keyframes shake {
+        25% { transform: translateX(-7px); }
+        50% { transform: translateX(7px); }
+        75% { transform: translateX(-5px); }
+        100% { transform: translateX(0); }
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .final {
+        font-size: 40px;
+        margin-bottom: 15px;
+    }
+
+    .small {
+        font-size: 13px;
+        color: #aaa;
+        margin-top: 15px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+    <div class="card" id="card">
+
+        <div class="emoji" id="emoji">🥺</div>
+
+        <div class="warning">
+            🚨 IMPORTANT NOTICE 🚨
+        </div>
+
+        <h1>Operation:<br>Make You Smile</h1>
+
+        <p class="subtitle">
+            A certain idiot has officially realized that
+            they hurt one of the nicest people ever.
+        </p>
+
+        <div class="meter-box">
+            <div class="meter-title">
+                <span>Friendship Recovery</span>
+                <span id="percent">0%</span>
+            </div>
+
+            <div class="meter">
+                <div class="meter-fill" id="meter"></div>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <button class="sorry-btn" onclick="forgive()">
+                🫶 Okay... maybe
+            </button>
+
+            <button class="angry-btn" onclick="angry()">
+                😤 Still angry
+            </button>
+        </div>
+
+        <div class="message" id="message"></div>
+
+        <div class="signature">
+            Made by someone who probably deserves a little scolding 😭
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+let progress = 0;
+
+const meter = document.getElementById("meter");
+const percent = document.getElementById("percent");
+const message = document.getElementById("message");
+const emoji = document.getElementById("emoji");
+const card = document.getElementById("card");
+
+function updateMeter(amount) {
+
+    progress += amount;
+
+    if (progress > 100) {
+        progress = 100;
+    }
+
+    meter.style.width = progress + "%";
+    percent.innerText = progress + "%";
+}
+
+function forgive() {
+
+    updateMeter(25);
+
+    message.style.display = "block";
+
+    if (progress < 50) {
+
+        emoji.innerText = "🥹";
+
+        message.innerHTML = `
+            Okayyy... we're making progress 🥹❤️
+            <br>
+            I know saying sorry doesn't magically fix everything,
+            but I genuinely mean it.
+        `;
+
+    } else if (progress < 100) {
+
+        emoji.innerText = "🫶";
+
+        message.innerHTML = `
+            SEE?! 😭
+            <br>
+            The friendship recovery system is working!
+            <br>
+            Please continue being awesome.
+        `;
+
+    } else {
+
+        finish();
+    }
+
+    createHearts(8);
+}
+
+function angry() {
+
+    updateMeter(10);
+
+    card.classList.remove("shake");
+    void card.offsetWidth;
+    card.classList.add("shake");
+
+    message.style.display = "block";
+
+    const replies = [
+        "Fair. 😭 I probably deserve that.",
+        "Okay okay... you can be angry. But don't disappear. 🥺",
+        "Noted. I shall sit quietly in the corner now. 🧍",
+        "I accept my punishment. 😔",
+        "Still angry? Understandable. But I still care about you. 🫶"
+    ];
+
+    const random =
+        replies[Math.floor(Math.random() * replies.length)];
+
+    message.innerHTML = random;
+
+    emoji.innerText = "😔";
+}
+
+function finish() {
+
+    emoji.innerText = "🎉";
+
+    message.innerHTML = `
+        <div class="final">🎉🥹🫶</div>
+
+        <strong>MISSION ACCOMPLISHED</strong>
+
+        <br><br>
+
+        Your forgiveness has been successfully requested.
+
+        <br><br>
+
+        I can't promise I'll become perfect overnight...
+
+        <br>
+
+        but I can promise I'll try harder.
+
+        <br><br>
+
+        <strong>Thank you for still being here. ❤️</strong>
+
+        <div class="small">
+            P.S. You mean more to me than I probably say.
+        </div>
+    `;
+
+    createHearts(35);
+
+    document.querySelector(".buttons").innerHTML = `
+        <button class="sorry-btn" onclick="createHearts(25)">
+            💗 One More Smile
+        </button>
+    `;
+}
+
+function createHearts(amount) {
+
+    const hearts = ["❤️","🩷","💗","💖","🫶","✨"];
+
+    for (let i = 0; i < amount; i++) {
+
+        const heart = document.createElement("div");
+
+        heart.className = "heart";
+
+        heart.innerText =
+            hearts[Math.floor(Math.random() * hearts.length)];
+
+        heart.style.left =
+            Math.random() * 100 + "vw";
+
+        heart.style.top =
+            60 + Math.random() * 30 + "vh";
+
+        heart.style.animationDuration =
+            (1.5 + Math.random() * 2) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 3500);
+    }
+}
+
+</script>
+
+</body>
+</html>
+```
